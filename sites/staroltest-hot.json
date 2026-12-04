@@ -1,0 +1,10 @@
+{
+  "slug": "staroltest-hot",
+  "name_cn": "官网",
+  "url": "https://staroltest-hot.pages.dev",
+  "repo": "Staroltest/staroltest-hot",
+  "owner": "muse-6",
+  "status": "active",
+  "created": "2026-11-17",
+  "note": "HOT HUB 站群导航站，由监控程序按实时枚举自动生成"
+}

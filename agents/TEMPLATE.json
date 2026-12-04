@@ -1,0 +1,10 @@
+{
+  "id": "muse-XX",
+  "name": "中文职责名",
+  "role": "调研 | 建站 | 维护 | 流量 | 管理 | 待命",
+  "status": "待命 | 工作中 | 暂停",
+  "site": null,
+  "current_task": null,
+  "joined": "YYYY-MM-DD",
+  "note": "一句话说明"
+}

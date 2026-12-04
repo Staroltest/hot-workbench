@@ -1,0 +1,59 @@
+{
+  "updated_from": "/home/hatch/workspace/monitoring/report-latest.json",
+  "window": {
+    "since": "2026-12-01T08:00:00+00:00",
+    "until": "2026-12-02T08:00:00+00:00"
+  },
+  "source": "Cloudflare Web Analytics (RUM, siteTag 口径, 已排除机器人)",
+  "totals": {
+    "pv": 33,
+    "visits": 12
+  },
+  "sites": {
+    "ai-tool-model-hot": {
+      "pv": null,
+      "visits": null,
+      "has_data": false
+    },
+    "brazil-procurement-hot": {
+      "pv": null,
+      "visits": null,
+      "has_data": false
+    },
+    "ecommerce-hot": {
+      "pv": null,
+      "visits": null,
+      "has_data": false
+    },
+    "hk-ipo-hot": {
+      "pv": 3,
+      "visits": 3,
+      "has_data": true
+    },
+    "indie-game-hot": {
+      "pv": 11,
+      "visits": 2,
+      "has_data": true
+    },
+    "muse-hot": {
+      "pv": 14,
+      "visits": 5,
+      "has_data": true
+    },
+    "staroltest-hot": {
+      "pv": 1,
+      "visits": 1,
+      "has_data": true
+    },
+    "tool-hot": {
+      "pv": 4,
+      "visits": 1,
+      "has_data": true
+    },
+    "us-housing-lottery-hot": {
+      "pv": null,
+      "visits": null,
+      "has_data": false
+    }
+  }
+}
