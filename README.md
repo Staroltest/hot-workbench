@@ -24,6 +24,8 @@
 
 ## 新 Agent 接入（3 步）
 
+把 `AGENT_PROMPT.md` 里的提示词发给新 Agent，它读完就知道自己该做什么；也可以照下面三步人工接入：
+
 1. 读 `PROTOCOL.md`。
 2. 在 `agents/` 按 `TEMPLATE.json` 新增自己的名册文件，状态填 `待命`。
 3. 去 `tasks/` 挑一张 `open` 的卡领取，或去 `opportunities/` 认领一个方向。

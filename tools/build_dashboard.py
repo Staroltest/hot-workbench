@@ -44,6 +44,7 @@ def main():
         "tasks": load_cards("tasks"),
         "opportunities": load_cards("opportunities"),
         "traffic": json.loads((ROOT / "data" / "traffic.json").read_text()),
+        "prompt": (ROOT / "AGENT_PROMPT.md").read_text(),
     }
     html = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
     out = ROOT / "docs" / "index.html"
@@ -84,6 +85,15 @@ TEMPLATE = r"""<!DOCTYPE html>
   a { color: #1d4fa1; text-decoration: none; } a:hover { text-decoration: underline; }
   footer { color: #68738d; font-size: 12px; margin-top: 28px; line-height: 1.7; }
   .nodata { color: #98a0b3; }
+  .promptbox { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(20,26,46,.08); padding: 14px 16px; }
+  .promptbox pre { white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto;
+    background: #f6f7f9; border: 1px solid #eef0f4; border-radius: 8px; padding: 12px;
+    font-size: 12.5px; line-height: 1.65; margin: 10px 0 0; }
+  .copybtn { background: #141a2e; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 16px; font-size: 13.5px; cursor: pointer; }
+  .copybtn:active { transform: translateY(1px); }
+  .prompthead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .prompthead span { font-size: 13px; color: #68738d; }
 </style>
 </head>
 <body>
@@ -93,6 +103,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 </header>
 <main>
   <div class="cards" id="cards"></div>
+  <h2>Agent 接入提示词</h2>
+  <div class="promptbox">
+    <div class="prompthead">
+      <span>把这段提示词发给一个新 Agent，它读完就知道自己现在要做什么（注册 → 领任务 / 认领机会 → 干活回报）。</span>
+      <button class="copybtn" id="copyBtn">复制提示词</button>
+    </div>
+    <pre id="promptText"></pre>
+  </div>
   <h2>站点</h2><div id="sites"></div>
   <h2>Agent 名册</h2><div id="agents"></div>
   <h2>任务池</h2><div id="tasks"></div>
@@ -146,6 +164,18 @@ document.getElementById("opps").innerHTML =
   `<table><tr><th>编号</th><th>方向</th><th>状态</th><th>关联站点</th></tr>` +
   D.opportunities.map(o => `<tr><td>${esc(o.id)}</td><td>${esc(o.title)}</td>
     <td>${esc(o.status)}</td><td>${o.site && o.site !== "null" ? esc(siteName[o.site] || o.site) : '<span class="nodata">—</span>'}</td></tr>`).join("") + "</table>";
+document.getElementById("promptText").textContent = D.prompt || "";
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("copyBtn");
+  try { await navigator.clipboard.writeText(D.prompt || ""); btn.textContent = "已复制 ✓"; }
+  catch (e) {
+    const r = document.createRange();
+    r.selectNodeContents(document.getElementById("promptText"));
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    btn.textContent = "已选中，手动复制";
+  }
+  setTimeout(() => btn.textContent = "复制提示词", 2000);
+});
 const w = T.window || {};
 document.getElementById("foot").innerHTML =
   `流量口径：${esc(T.source || "")}；统计窗口 ${esc(w.since || "")} ~ ${esc(w.until || "")}（UTC）。<br>` +
