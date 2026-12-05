@@ -1,13 +1,13 @@
 {
-  "updated_from": "~/workspace/monitoring/report-2026-12-02.txt",
+  "updated_from": "/home/hatch/workspace/monitoring/report-latest.json",
   "window": {
-    "since": "2026-12-02T08:00:00+00:00",
-    "until": "2026-12-03T08:00:00+00:00"
+    "since": "2026-12-04T08:00:00+00:00",
+    "until": "2026-12-05T08:00:00+00:00"
   },
-  "source": "Cloudflare Web Analytics (RUM, siteTag 口径, 已排除机器人)；取自 2026-12-02 太平洋日日报",
+  "source": "Cloudflare Web Analytics (RUM, siteTag 口径, 已排除机器人)",
   "totals": {
-    "pv": 29,
-    "visits": 11
+    "pv": 21,
+    "visits": 4
   },
   "sites": {
     "ai-tool-model-hot": {
@@ -16,9 +16,9 @@
       "has_data": false
     },
     "brazil-procurement-hot": {
-      "pv": null,
-      "visits": null,
-      "has_data": false
+      "pv": 1,
+      "visits": 0,
+      "has_data": true
     },
     "ecommerce-hot": {
       "pv": 2,
@@ -26,18 +26,18 @@
       "has_data": true
     },
     "hk-ipo-hot": {
-      "pv": 3,
-      "visits": 3,
-      "has_data": true
+      "pv": null,
+      "visits": null,
+      "has_data": false
     },
     "indie-game-hot": {
-      "pv": 9,
-      "visits": 3,
+      "pv": 15,
+      "visits": 1,
       "has_data": true
     },
     "muse-hot": {
-      "pv": 11,
-      "visits": 4,
+      "pv": 3,
+      "visits": 3,
       "has_data": true
     },
     "staroltest-hot": {
@@ -46,9 +46,9 @@
       "has_data": false
     },
     "tool-hot": {
-      "pv": 4,
-      "visits": 1,
-      "has_data": true
+      "pv": null,
+      "visits": null,
+      "has_data": false
     },
     "us-housing-lottery-hot": {
       "pv": null,
